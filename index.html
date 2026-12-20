@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Piyush Padole · Backend Developer </title>
+
+  <!-- 🌐 Fonts & Icons + modern typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- ✨ AOS (Animate on Scroll) CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <!-- 🎨 Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="blob-bg"></div>
+
+  <!-- ❄️ Winter Atmosphere: Snowfall Canvas & Accumulated Ground Snow -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="snow-ground" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="snowGradBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c9daf5" stop-opacity="0.28" />
+          <stop offset="48%" stop-color="#6b80a8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#1a1d38" stop-opacity="0.45" />
+        </linearGradient>
+        <linearGradient id="snowGradMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e3eeff" stop-opacity="0.44" />
+          <stop offset="42%" stop-color="#9cb2d6" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#181b36" stop-opacity="0.62" />
+        </linearGradient>
+        <linearGradient id="snowGradFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f5f9ff" stop-opacity="0.68" />
+          <stop offset="22%" stop-color="#d4e3f8" stop-opacity="0.54" />
+          <stop offset="68%" stop-color="#6f84ab" stop-opacity="0.44" />
+          <stop offset="100%" stop-color="#12142b" stop-opacity="0.72" />
+        </linearGradient>
+        <linearGradient id="snowRimFront" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e6f0ff" stop-opacity="0.22" />
+          <stop offset="26%" stop-color="#ffffff" stop-opacity="0.72" />
+          <stop offset="58%" stop-color="#dbeaff" stop-opacity="0.48" />
+          <stop offset="84%" stop-color="#ffffff" stop-opacity="0.68" />
+          <stop offset="100%" stop-color="#dce8ff" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="snowRimMid" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#cfe0ff" stop-opacity="0.1" />
+          <stop offset="35%" stop-color="#eaf3ff" stop-opacity="0.45" />
+          <stop offset="72%" stop-color="#d7e6ff" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#cfe0ff" stop-opacity="0.12" />
+        </linearGradient>
+        <linearGradient id="snowHorizonMist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c4d9f8" stop-opacity="0" />
+          <stop offset="65%" stop-color="#b5ccf2" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#d8e7ff" stop-opacity="0.12" />
+        </linearGradient>
+      </defs>
+
+      <!-- Subtle ambient horizon haze -->
+      <rect x="0" y="0" width="1440" height="120" fill="url(#snowHorizonMist)" />
+
+      <!-- Far undulating snowdrift -->
+      <path d="M0,62 C110,48 188,78 312,68 C430,58 518,40 656,56 C780,70 868,84 996,64 C1118,46 1212,38 1330,54 C1382,61 1416,66 1440,62 L1440,120 L0,120 Z" fill="url(#snowGradBack)" />
+
+      <!-- Mid snowdrift with soft moonlight rim -->
+      <path d="M0,78 C96,66 172,56 268,72 C372,90 462,82 574,64 C682,48 776,74 888,82 C994,90 1072,62 1196,56 C1292,52 1368,76 1440,72 L1440,120 L0,120 Z" fill="url(#snowGradMid)" />
+      <path d="M0,78 C96,66 172,56 268,72 C372,90 462,82 574,64 C682,48 776,74 888,82 C994,90 1072,62 1196,56 C1292,52 1368,76 1440,72" fill="none" stroke="url(#snowRimMid)" stroke-width="1.4" />
+
+      <!-- Front sculpted snowbank with subtle 3D crest highlight -->
+      <path d="M0,92 C78,86 146,72 246,84 C338,95 416,101 516,89 C618,77 704,78 796,93 C892,108 978,94 1078,80 C1168,68 1246,74 1328,87 C1376,95 1412,92 1440,88 L1440,120 L0,120 Z" fill="url(#snowGradFront)" />
+      <path d="M0,92 C78,86 146,72 246,84 C338,95 416,101 516,89 C618,77 704,78 796,93 C892,108 978,94 1078,80 C1168,68 1246,74 1328,87 C1376,95 1412,92 1440,88" fill="none" stroke="url(#snowRimFront)" stroke-width="1.6" />
+    </svg>
+    <span class="snow-glint glint-1"></span>
+    <span class="snow-glint glint-2"></span>
+    <span class="snow-glint glint-3"></span>
+    <span class="snow-glint glint-4"></span>
+  </div>
+
+  <header>
+    <h1>Piyush Padole</h1>
+    <nav class="nav-tools">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#internship">Internship</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="mobile-menu-btn" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+
+  <!-- 🏠 Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-img" data-aos="fade-right">
+      <img src="profile.jpg" alt="Piyush Padole portrait">
+    </div>
+
+    <div class="hero-text" data-aos="fade-left">
+      <h1>Piyush Satish Padole</h1>
+      <div class="typewriter" id="typewriterElement">B.Tech CSE | 3rd Year | GCOEN</div>
+      <p>I build innovative, user-focused web applications and explore emerging tech to create digital experiences that are functional, visually stunning, and impactful.</p>
+
+      <div class="buttons">
+        <a href="Piyush_Update_Resume.pdf" class="btn btn-primary" target="_blank"> View Resume</a>
+        <a href="https://github.com/Piyushpadole1" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/piyush-padole-486317305/" target="_blank" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 👤 About -->
+  <section id="about" class="about" data-aos="fade-up">
+    <h2>About Me</h2>
+    <p>I'm a Computer Science undergraduate at Government College of Engineering, Nagpur, focused on Java backend development. I enjoy building scalable, reliable server-side applications and REST APIs using Java, Spring Boot, Spring Data JPA, Hibernate, JDBC, and MySQL. With a strong foundation in Object-Oriented Programming, multithreading, the Collections Framework, and layered architecture, I focus on writing clean, maintainable backend code and well-structured database solutions.</p>
+  </section>
+
+  <!-- 💼 Projects -->
+  <section id="projects" data-aos="fade-up">
+    <h2>Projects</h2>
+    <div class="projects-container">
+      <div class="project-card">
+        <h3>Employee Management System</h3>
+        <p>A Java/JDBC employee management application supporting full CRUD operations with a 4-layer architecture (Model, DAO, Service, Utility) and parameterized SQL queries for reliable record management.</p>
+        <a href="https://github.com/Piyushpadole1/Employee-Management-System" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> GitHub</a>
+        <div class="tech-used">Technologies: Java, OOP, JDBC, MySQL, Maven</div>
+      </div>
+      <div class="project-card">
+        <h3>AI Exam Proctoring System</h3>
+        <p>An online examination platform with teacher and student roles, MCQ and coding rounds, an enrollment approval workflow, automatic scoring, a 100-point integrity scoring system with proctoring flags, and real-time monitoring with exam logs and analytics.</p>
+        <a href="https://github.com/Piyushpadole1/AI-Exam-Proctoring-System" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> GitHub</a>
+        <div class="tech-used">Technologies: Java, Spring Boot, React, MySQL</div>
+      </div>
+      <div class="project-card">
+        <h3>Campus Lost &amp; Found Portal</h3>
+        <p>A backend REST API for managing campus lost and found items featuring Student, Item, and Claim modules, One-to-Many and Many-to-One entity relationships, claim approval/rejection logic with automatic status updates, and custom exception handling with @RestControllerAdvice.</p>
+        <a href="https://github.com/Piyushpadole1/Lost-Found" target="_blank" rel="noopener noreferrer" class="github-link"><i class="fab fa-github"></i> GitHub</a>
+        <div class="tech-used">Technologies: Java, Spring Boot, Spring Data JPA, Hibernate, MySQL</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⚙️ Skills -->
+  <section id="skills" data-aos="fade-up">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <span class="skill">Java</span>
+      <span class="skill">Spring Boot</span>
+      <span class="skill">JDBC</span>
+      <span class="skill">SQL</span>
+      <span class="skill">HTML5</span>
+      <span class="skill">CSS3</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">Git</span>
+      <span class="skill">GitHub</span>
+    </div>
+  </section>
+
+  <!-- 🎓 Education Timeline -->
+  <section id="education" data-aos="fade-up">
+    <h2>Education Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>10th · New English High School, Ralegaon</h3>
+          <p>Percentage: 85.20%</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>12th · Dnyanda Junior College, Satefal</h3>
+          <p>Percentage: 70.67%</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>B.Tech in CSE · GCOEN, Nagpur</h3>
+          <p>Currently pursuing (3rd year)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💼 Internship -->
+  <section id="internship" data-aos="fade-up">
+    <h2>Internship</h2>
+    <div class="internship-card">
+      <h3>C & C++ Programming Internship</h3>
+      <p>Core programming, data structures, and algorithmic problem-solving using C and C++.</p>
+      <a href="certificate.pdf" target="_blank" class="btn-cert"><i class="fas fa-file-pdf"></i> View Certificate</a>
+    </div>
+  </section>
+
+  <!-- 📞 Contact -->
+  <section id="contact" data-aos="fade-up" class="connection">
+    <div class="connect">
+      <h2>Stay connected<br>with me</h2>
+    </div>
+    <div class="contact-info">
+      <p><i class="fas fa-envelope"></i> <a href="mailto:piyushpadole1432@gmail.com">piyushpadole1432@gmail.com</a></p>
+      <p><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/piyush-padole-486317305" target="_blank">linkedin.com/in/piyushpadole</a></p>
+      <p><i class="fab fa-github"></i> <a href="https://github.com/Piyushpadole1" target="_blank">github.com/piyushpadole</a></p>
+    </div>
+  </section>
+
+  <footer>
+    Made with ❤️ by <span>Piyush Padole</span> © 2025
+  </footer>
+
+  <!-- 🔝 Scroll Top Button -->
+  <button id="scrollTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- 📜 JS Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
