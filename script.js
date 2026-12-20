@@ -82,7 +82,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // ==================== TYPEWRITER EFFECT (RESPONSIVE FIX) ====================
 const typewriterElement = document.getElementById('typewriterElement');
-const originalText = "B.Tech CSE | 3rd Year | GCOEN";
+const originalText = "B.Tech CSE | 4th Year | GCOEN";
 
 function adjustTypewriter() {
   if (!typewriterElement) return;
